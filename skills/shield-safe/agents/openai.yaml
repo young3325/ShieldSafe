@@ -1,0 +1,4 @@
+interface:
+  display_name: "ShieldSafe"
+  short_description: "Review release evidence and prioritize security fixes"
+  default_prompt: "Use $shield-safe to review release evidence and summarize deployment readiness."

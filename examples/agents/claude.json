@@ -1,0 +1,4 @@
+{
+  "permissions": {"defaultMode": "default", "allow": ["Read"]},
+  "mcpServers": {"docs": {"type": "http", "url": "https://example.invalid/mcp"}}
+}

@@ -1,0 +1,33 @@
+{
+  "name": "demo",
+  "services": {
+    "web": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": null,
+      "entrypoint": null,
+      "image": "example.invalid/demo:1",
+      "ipc": "private",
+      "network_mode": "none",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "state",
+          "target": "/state",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "state": {
+      "name": "demo_state"
+    }
+  }
+}

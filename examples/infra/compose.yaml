@@ -1,0 +1,14 @@
+name: demo
+services:
+  web:
+    image: example.invalid/demo:1
+    user: "10001:10001"
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    ipc: private
+    volumes:
+      - state:/state
+volumes:
+  state: {}

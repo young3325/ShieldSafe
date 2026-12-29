@@ -1,0 +1,7 @@
+sandbox_mode = "read-only"
+approval_policy = "untrusted"
+
+[mcp_servers.docs]
+url = "https://example.invalid/mcp"
+enabled_tools = ["read_docs"]
+default_tools_approval_mode = "prompt"

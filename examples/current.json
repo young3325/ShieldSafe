@@ -1,0 +1,14 @@
+{
+  "project": 7,
+  "release": 2,
+  "environment": "production",
+  "checks": {
+    "AUTH01": {"status":"PASS","source":"settings","ref":"E-3"},
+    "ACCESS01": {"status":"FAIL","source":"test","ref":"E-4"},
+    "WEB04": {"status":"REVIEW_REQUIRED"},
+    "DEP01": {"status":"ERROR"},
+    "AI01": {"status":"NOT_APPLICABLE","source":"scope","ref":"E-5"},
+    "AI02": {"status":"NOT_APPLICABLE","source":"scope","ref":"E-5"},
+    "OPS02": {"status":"SKIPPED"}
+  }
+}

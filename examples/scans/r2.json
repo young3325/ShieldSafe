@@ -1,0 +1,63 @@
+{
+  "schema": "shieldsafe-ledger-1",
+  "version": "1.0.0-rc.1",
+  "project": 7,
+  "release": 2,
+  "status": "FINDINGS",
+  "raw_count": 2,
+  "unique_count": 1,
+  "duplicates": 1,
+  "states": {
+    "CONFIRMED": 1,
+    "OPEN": 1
+  },
+  "findings": [
+    {
+      "id": "gitleaks-8182e175f62d19921deac26315eb21a2",
+      "tool": "gitleaks",
+      "first": 1,
+      "last": 1,
+      "state": "CONFIRMED",
+      "evidence": "E-71",
+      "fixed_at": 2,
+      "location": null
+    },
+    {
+      "id": "osv-c62fff53e6592599a9f26f630bbba1a6",
+      "tool": "osv",
+      "first": 1,
+      "last": 2,
+      "state": "OPEN",
+      "evidence": null,
+      "fixed_at": null,
+      "location": "1.1.1.1"
+    }
+  ],
+  "runs": [
+    {
+      "release": 1,
+      "sources": [
+        "gitleaks",
+        "osv"
+      ],
+      "seen": {
+        "gitleaks-8182e175f62d19921deac26315eb21a2": 2,
+        "osv-c62fff53e6592599a9f26f630bbba1a6": 2
+      },
+      "fixes": {}
+    },
+    {
+      "release": 2,
+      "sources": [
+        "gitleaks",
+        "osv"
+      ],
+      "seen": {
+        "osv-c62fff53e6592599a9f26f630bbba1a6": 2
+      },
+      "fixes": {
+        "gitleaks-8182e175f62d19921deac26315eb21a2": "E-71"
+      }
+    }
+  ]
+}

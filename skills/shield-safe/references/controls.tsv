@@ -1,0 +1,34 @@
+id	priority	source	english	korean
+AUTH01	HIGH	settings	Enforce MFA for privileged accounts	관리자 계정에 다중 인증을 강제하세요
+AUTH02	HIGH	test	Confirm logout and suspension revoke access	로그아웃과 계정 정지 후 접근 차단을 확인하세요
+AUTH03	HIGH	settings	Restrict OAuth redirects to approved destinations	OAuth 이동 주소를 승인된 대상으로 제한하세요
+ACCESS01	HIGH	test	Confirm users can access only authorized records	허용된 사용자 데이터만 접근 가능한지 확인하세요
+ACCESS02	HIGH	test	Verify organization boundaries for shared data	조직 간 공유 데이터의 접근 범위를 검증하세요
+ACCESS03	HIGH	test	Enforce privileged actions on the server	서버에서 관리자 작업 권한을 확인하세요
+DATA01	HIGH	settings	Restrict private file storage permissions	비공개 파일 저장소 권한을 제한하세요
+DATA02	MEDIUM	record	Document retention and deletion of personal data	개인정보 보관 기한과 삭제 절차를 기록하세요
+DATA03	HIGH	settings	Require encrypted transport for sensitive data	민감정보 전송 시 암호화 연결을 강제하세요
+WEB01	HIGH	test	Validate submitted data on the server	서버에서 입력값의 형식과 범위를 검증하세요
+WEB02	HIGH	test	Ensure browser output is encoded for its context	브라우저 출력 위치에 맞는 인코딩을 확인하세요
+WEB03	HIGH	test	Protect cookie-based changes against CSRF	쿠키 인증을 사용하는 변경 요청에 CSRF 방어를 적용하세요
+WEB04	MEDIUM	settings	Limit request rates and payload sizes	요청 빈도와 본문 크기를 제한하세요
+WEB05	HIGH	test	Deny access when permission checks fail unexpectedly	권한 확인 중 오류가 발생하면 접근을 차단하세요
+WEB06	MEDIUM	test	Keep internal error details out of responses	오류 응답에서 내부 정보를 제외하세요
+BILL01	HIGH	test	Verify prices and entitlements on the server	서버에서 결제 가격과 이용 권한을 검증하세요
+BILL02	HIGH	test	Verify webhook signatures and prevent duplicate processing	웹훅 서명 검증과 중복 처리 방지를 확인하세요
+DEP01	HIGH	scan	Resolve confirmed high-risk dependency alerts for the release	릴리스 의존성의 확인된 고위험 경고를 해결하세요
+DEP02	HIGH	scan	Resolve confirmed secret exposures and rotate exposed keys	확인된 비밀정보 노출을 제거하고 키를 교체하세요
+DEP03	MEDIUM	record	Review lockfile changes and dependency provenance	잠금 파일 변경과 패키지 출처를 검토하세요
+CI01	HIGH	settings	Restrict CI permissions and isolate untrusted contributions	CI 권한을 제한하고 외부 기여 코드 실행을 격리하세요
+OPS01	HIGH	record	Confirm a successful recovery drill for current backups	현재 백업의 복구 훈련 성공 기록을 확인하세요
+OPS02	MEDIUM	test	Verify alert delivery without sensitive log data	로그에 민감정보가 없는지와 경보 전달을 확인하세요
+OPS03	HIGH	record	Review access removal for former team members	퇴사자와 계약 종료자의 권한 회수 기록을 검토하세요
+AI01	HIGH	test	Require approval for sensitive agent actions	에이전트의 민감한 작업에 승인 절차를 적용하세요
+AI02	MEDIUM	settings	Set per-user model quotas and budget limits	사용자별 모델 사용량과 비용을 제한하세요
+NEXT01	HIGH	test	Enforce authorization in Server Actions and Route Handlers	Server Actions와 Route Handlers에서 권한을 확인하세요
+NEXT02	HIGH	test	Exclude secrets and other users' data from client payloads and caches	클라이언트 응답과 캐시에서 비밀정보와 타인 데이터를 제외하세요
+SUPA01	HIGH	settings	Confirm exposed schemas and role grants match policy	외부 공개 스키마와 역할별 권한을 정책에 맞추세요
+SUPA02	HIGH	test	Confirm row policies enforce the intended access matrix	행 수준 정책이 역할별 접근 범위를 지키는지 확인하세요
+SUPA03	HIGH	record	Keep secret and service_role credentials server-side	secret 및 service_role 키를 서버에서만 사용하세요
+VERCEL01	HIGH	settings	Separate preview and production secrets	미리보기와 운영 환경의 비밀정보를 분리하세요
+VERCEL02	MEDIUM	settings	Restrict access to non-public preview deployments	비공개 미리보기 배포의 접근 권한을 제한하세요

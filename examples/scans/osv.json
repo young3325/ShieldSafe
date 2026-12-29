@@ -1,0 +1,9 @@
+{
+  "results": [{
+    "source": {"path":"demo.lock","type":"lockfile"},
+    "packages": [{
+      "package":{"ecosystem":"npm","name":"example-only","version":"1.0.0"},
+      "vulnerabilities":[{"id":"DEMO-001"},{"id":"DEMO-001"}]
+    }]
+  }]
+}

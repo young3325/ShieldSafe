@@ -1,0 +1,14 @@
+[
+ ["aws","aws0","PASS",{"PublicAccessBlockConfiguration":{"BlockPublicAcls":true,"IgnorePublicAcls":false}}],
+ ["aws","aws1","FAIL",{"PublicAccessBlockConfiguration":{"BlockPublicAcls":true,"IgnorePublicAcls":false}}],
+ ["aws","aws2","FAIL",{"PublicAccessBlockConfiguration":{"BlockPublicPolicy":false,"RestrictPublicBuckets":true}}],
+ ["aws","aws3","PASS",{"PublicAccessBlockConfiguration":{"BlockPublicPolicy":false,"RestrictPublicBuckets":true}}],
+ ["aws","aws3","NOT_VERIFIED",{"PublicAccessBlockConfiguration":{"BlockPublicPolicy":true}}],
+ ["azure","https","PASS",{"properties":{"supportsHttpsTrafficOnly":true,"allowSharedKeyAccess":false}}],
+ ["azure","https","FAIL",{"properties":{"supportsHttpsTrafficOnly":false,"allowSharedKeyAccess":false}}],
+ ["azure","https","NOT_VERIFIED",{"properties":{"minimumTlsVersion":"TLS1_2"}}],
+ ["azure","https","FAIL",{"enableHttpsTrafficOnly":false,"minimumTlsVersion":"TLS1_2"}],
+ ["gcs","public","PASS",{"iamConfiguration":{"publicAccessPrevention":"enforced","uniformBucketLevelAccess":{"enabled":false}}}],
+ ["gcs","public","REVIEW_REQUIRED",{"iamConfiguration":{"publicAccessPrevention":"inherited","uniformBucketLevelAccess":{"enabled":true}}}],
+ ["gcs","public","NOT_VERIFIED",{"iamConfiguration":{"uniformBucketLevelAccess":{"enabled":true}}}]
+]

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "docs": {"httpUrl": "https://example.invalid/mcp", "trust": false, "includeTools": ["read_docs"]}
+  }
+}

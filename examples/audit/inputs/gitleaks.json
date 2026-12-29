@@ -1,0 +1,4 @@
+[
+  {"RuleID":"demo-rule","File":"demo.txt","StartLine":3,"StartColumn":2,"Secret":"REDACTED"},
+  {"RuleID":"demo-rule","File":"demo.txt","StartLine":3,"StartColumn":2,"Secret":"REDACTED"}
+]

@@ -1,0 +1,7 @@
+[auth]
+enabled = true
+enable_refresh_token_rotation = true
+
+[auth.email]
+enable_confirmations = true
+double_confirm_changes = true

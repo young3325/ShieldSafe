@@ -1,0 +1,8 @@
+{
+  "project": 7,
+  "required": ["evidence","gitleaks","osv","next","supabase","vercel","aws"],
+  "priority": {"supabase":"HIGH","vercel":"MEDIUM"},
+  "exceptions": [
+    {"id":"ACCESS01","ref":"E-4","owner":"O-7","expires":"2024-01-31","reason":"deferred"}
+  ]
+}

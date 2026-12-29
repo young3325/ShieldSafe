@@ -1,0 +1,8 @@
+[{
+  "Config": {"User": "10001:10001"},
+  "HostConfig": {
+    "Privileged": false, "ReadonlyRootfs": true, "CapDrop": ["ALL"], "CapAdd": null,
+    "SecurityOpt": ["no-new-privileges=true"], "NetworkMode": "bridge", "PidMode": "", "IpcMode": "private"
+  },
+  "Mounts": []
+}]
