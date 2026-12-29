@@ -1,4 +1,5 @@
 .gitattributes
+.github/ISSUE_TEMPLATE/config.yml
 .github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/ledger.yml
 .github/workflows/platforms.yml
@@ -14,6 +15,8 @@ README.md
 RELEASE.md
 SECURITY.md
 VALIDATION.md
+assets/header.svg
+assets/shieldsafe.svg
 examples/agents/claude.json
 examples/agents/codex.toml
 examples/agents/gemini.json

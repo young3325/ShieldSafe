@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="ShieldSafe">
+<path fill="#fff" d="M64 5Q92 22 116 28C119 71 103 98 64 123C25 98 9 71 12 28Q36 22 64 5Z"/>
+<path fill="#08e5af" d="M64 5Q92 22 116 28Q117 42 115 56L67 31L14 60Q11 46 12 28Q36 22 64 5Z"/>
+<path fill="#00caa4" d="M52 55L68 46L113 67Q107 86 95 97V78Z"/>
+<path fill="#2154ff" d="M14 60L27 54V59L70 79L53 88L32 79L59 100L95 78V97Q83 111 64 123Q23 97 14 60Z"/>
+<path fill="#17218e" d="M14 60L27 53V72L15.5 66Z"/>
+</svg>

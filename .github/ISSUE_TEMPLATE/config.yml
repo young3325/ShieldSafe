@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Security report · 비공개 보안 신고"
+    url: https://github.com/young3325/ShieldSafe/security/advisories/new
+    about: "Report vulnerabilities privately. 취약점은 공개 이슈에 올리지 마세요."
+  - name: "First-run feedback · 첫 사용 후기"
+    url: https://github.com/young3325/ShieldSafe/issues/1
+    about: "Share a short comment without logs or private data. 로그와 개인정보는 제외해 주세요."

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 280" width="1080" height="280" role="img" aria-label="ShieldSafe">
+<defs>
+<linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#101c43"/><stop offset=".48" stop-color="#09132a"/><stop offset="1" stop-color="#072e34"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#a2c0ec" opacity=".15"/></pattern>
+</defs>
+<rect width="1080" height="280" rx="24" fill="#09132a"/>
+<rect width="1080" height="280" rx="24" fill="url(#bg)"/>
+<rect width="1080" height="280" rx="24" fill="url(#dots)"/>
+<g transform="translate(0 0)" stroke="#547cff" stroke-width="2" fill="none">
+<path opacity=".45" d="M0 62H92L145 115H200M0 86H79L133 140H180M0 164H120L147 191H173M0 190H68L127 249H237M0 38H111L131 58H171"/>
+<circle cx="200" cy="115" r="4" fill="#08162c"/><circle cx="180" cy="140" r="4" fill="#08162c"/><circle cx="173" cy="191" r="4" fill="#08162c"/><circle cx="237" cy="249" r="4" fill="#08162c"/><circle cx="171" cy="58" r="4" fill="#08162c"/></g><g transform="translate(1080 0) scale(-1 1)" stroke="#24ddb4" stroke-width="2" fill="none">
+<path opacity=".45" d="M0 62H92L145 115H200M0 86H79L133 140H180M0 164H120L147 191H173M0 190H68L127 249H237M0 38H111L131 58H171"/>
+<circle cx="200" cy="115" r="4" fill="#08162c"/><circle cx="180" cy="140" r="4" fill="#08162c"/><circle cx="173" cy="191" r="4" fill="#08162c"/><circle cx="237" cy="249" r="4" fill="#08162c"/><circle cx="171" cy="58" r="4" fill="#08162c"/></g>
+<g transform="translate(238 60) scale(1.25)"><path fill="#fff" d="M64 5Q92 22 116 28C119 71 103 98 64 123C25 98 9 71 12 28Q36 22 64 5Z"/>
+<path fill="#08e5af" d="M64 5Q92 22 116 28Q117 42 115 56L67 31L14 60Q11 46 12 28Q36 22 64 5Z"/>
+<path fill="#00caa4" d="M52 55L68 46L113 67Q107 86 95 97V78Z"/>
+<path fill="#2154ff" d="M14 60L27 54V59L70 79L53 88L32 79L59 100L95 78V97Q83 111 64 123Q23 97 14 60Z"/>
+<path fill="#17218e" d="M14 60L27 53V72L15.5 66Z"/></g>
+<text x="421" y="169" fill="#f6f9ff" font-family="Arial,Helvetica,sans-serif" font-size="85" font-weight="700" letter-spacing="-4">Shield<tspan fill="#32ebbe">Safe</tspan></text>
+</svg>

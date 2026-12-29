@@ -1,14 +1,17 @@
-<h1 align="center">🛡️ ShieldSafe</h1>
-<p align="center"><strong>AI로 만든 프로젝트, 배포 전 최소 보안 점검</strong></p>
-<p align="center"><kbd>v1.0.0-rc.1</kbd> <kbd>Python 3.11+</kbd> <kbd>기본 동작 오프라인</kbd> <kbd>Apache-2.0</kbd></p>
-<p align="center"><a href="README.md">English</a> · <b>한국어</b> · <a href="GUIDE.ko.md">사용 설명서</a> · <a href="VALIDATION.md">검증 기록</a> · <a href="SECURITY.md">보안 신고</a></p>
+<h1 align="center"><img src="assets/header.svg" width="100%" alt="ShieldSafe"></h1>
 
-AI로 웹 앱을 만들고 첫 배포를 앞두고 있나요? ShieldSafe는 프로젝트에서 확인한 설정과 아직 확인하지 못한 항목을 한 보고서에 정리합니다. 터미널에서 단독으로 쓰거나 AI 에이전트의 Skill로 사용할 수 있습니다.
+<p align="center"><strong>AI로 만든 프로젝트, 배포 전 최소 보안 점검</strong></p>
+<p align="center"><a href="README.md">English</a> · <b>한국어</b> · <a href="https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1">v1.0.0-rc.1</a> · <a href="GUIDE.ko.md">사용 설명서</a> · <a href="VALIDATION.md">검증 기록</a> · <a href="https://github.com/young3325/ShieldSafe/issues/1">사용 후기</a></p>
+
+ShieldSafe는 로컬 설정과 검사 보고서를 읽고 **무엇을 고칠지, 무엇이 아직 미확인인지** 정리합니다. 기본 점검은 오프라인으로 실행되며 Python 3.11 이상만 있으면 됩니다.
+
+| 시작 방법 | 다운로드 | 첫 단계 |
+|---|---|---|
+| 터미널에서 예제 실행 | [소스 ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-source.zip) | 압축을 풀고 [빠른 시작](#빠른-시작)으로 이동 |
+| Codex · Claude Code · Gemini CLI | [Skill ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-skill.zip) | [에이전트별 설치 방법](GUIDE.ko.md#에이전트별-설치) 확인 |
 
 > [!IMPORTANT]
-> **공식 서명이 없는 시험판입니다.** 신뢰하는 소스 사본과 테스트 프로젝트로 먼저 사용하세요. 로컬 점검에는 API 키나 별도 Python 패키지가 필요 없습니다.
-
-[빠른 시작](#빠른-시작) · [결과 읽기](#결과-읽기) · [배포 전 체크리스트](#배포-전-체크리스트) · [추가 기능](#추가-기능)
+> **공식 서명이 없는 시험판입니다.** 먼저 코드를 검토하고 예제 앱에서 실행하세요. API 키나 실제 서비스 데이터는 필요 없습니다.
 
 ## 빠른 시작
 
@@ -18,9 +21,11 @@ AI로 웹 앱을 만들고 첫 배포를 앞두고 있나요? ShieldSafe는 프�
 python -I -B skills/shield-safe/scripts/audit.py examples/app --baseline --lang ko
 ```
 
-**예제 결과**  ·  `INCOMPLETE`  ·  7개 통과  ·  3개 미확인
+> **예제 결과 · `INCOMPLETE`**  
+> 🟢 **7개 통과**　로컬 설정이 기준에 맞습니다.  
+> 🟡 **3개 미확인**　운영 증빙과 Gitleaks·OSV-Scanner 보고서가 없습니다.
 
-로컬 설정 7개는 기준에 맞습니다. 운영 환경 검증 기록, Gitleaks 결과, OSV-Scanner 결과는 제공하지 않아 미확인입니다. 종료 코드 3이 정상입니다.
+예제에서 종료 코드 `3`은 예상된 결과입니다. [배포 전 체크리스트](#배포-전-체크리스트)에서 빠진 자료를 확인하세요.
 
 내 앱을 점검하려면 `examples/app`을 프로젝트의 절대 경로로 바꾸세요. ShieldSafe는 프로젝트 외부에 두세요.
 
@@ -67,5 +72,13 @@ python -I -B skills/shield-safe/scripts/audit.py "C:/projects/my-app" --baseline
 - [운영 설정 조회](GUIDE.ko.md#운영-프로젝트-설정-읽기-전용-검증) · 명시적으로 요청한 Supabase·Vercel 관리 API 조회
 - [GitHub Actions](GUIDE.ko.md#github-actions와-서명-검증) · 테스트 자동화와 문제 재발 추적
 - [배포 파일 검증](skills/shield-safe/references/release.md) · 서명과 SBOM 확인 방법
+
+## 첫 사용 후기를 들려주세요
+
+어떤 환경에서 실행했고 어느 단계에서 막혔나요? [공개 피드백에 한 줄 남기기](https://github.com/young3325/ShieldSafe/issues/1) · [취약점은 비공개로 신고하기](https://github.com/young3325/ShieldSafe/security/advisories/new)
+
+실제 로그와 화면 캡처, 토큰은 공개 댓글에 올리지 마세요.
+
+---
 
 [시험판 안내](RELEASE.md) · [기여하기](CONTRIBUTING.md) · [공개 절차](PUBLISH.ko.md) · [Apache-2.0](LICENSE)

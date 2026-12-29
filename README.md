@@ -1,14 +1,17 @@
-<h1 align="center">🛡️ ShieldSafe</h1>
-<p align="center"><strong>Minimum security checks before you ship an AI-built app</strong></p>
-<p align="center"><kbd>v1.0.0-rc.1</kbd> <kbd>Python 3.11+</kbd> <kbd>Offline by default</kbd> <kbd>Apache-2.0</kbd></p>
-<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a> · <a href="GUIDE.md">User guide</a> · <a href="VALIDATION.md">Validation</a> · <a href="SECURITY.md">Report a security issue</a></p>
+<h1 align="center"><img src="assets/header.svg" width="100%" alt="ShieldSafe"></h1>
 
-Built a web app with AI and wondering what to check first? ShieldSafe puts the settings it could check, the problems it found and the evidence still missing in one report. Run it in a terminal or install it as an Agent Skill.
+<p align="center"><strong>Minimum security checks before you ship an AI-built app</strong></p>
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a> · <a href="https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1">v1.0.0-rc.1</a> · <a href="GUIDE.md">User guide</a> · <a href="VALIDATION.md">Validation</a> · <a href="https://github.com/young3325/ShieldSafe/issues/1">Feedback</a></p>
+
+ShieldSafe reads local settings and scan reports to show **what to fix and what still needs evidence**. The baseline runs offline with Python 3.11+ and its standard library.
+
+| Choose a starting point | Download | First step |
+|---|---|---|
+| Try the sample in a terminal | [Source ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-source.zip) | Extract and follow [Quick start](#quick-start) |
+| Codex · Claude Code · Gemini CLI | [Skill ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-skill.zip) | Follow the [agent setup guide](GUIDE.md#install-across-agents) |
 
 > [!IMPORTANT]
-> **Unsigned release candidate.** Start with reviewed source and a test project. Local checks need no API key or third-party Python packages.
-
-[Quick start](#quick-start) · [Read the result](#read-the-result) · [Before you ship](#before-you-ship) · [More tools](#more-tools)
+> **Unsigned release candidate.** Review the code and try the sample app first. No API keys or production data are required.
 
 ## Quick start
 
@@ -18,9 +21,11 @@ Extract the source ZIP and run this command from the directory containing the RE
 python -I -B skills/shield-safe/scripts/audit.py examples/app --baseline --lang en
 ```
 
-**Sample result**  ·  `INCOMPLETE`  ·  7 passed  ·  3 unverified
+> **Sample result · `INCOMPLETE`**  
+> 🟢 **7 passed**　Local settings match the checks.  
+> 🟡 **3 unverified**　Production evidence and the Gitleaks and OSV-Scanner reports are missing.
 
-Seven local settings match the checks. Production evidence, a Gitleaks report and an OSV-Scanner report are missing. Exit code 3 is expected.
+Exit code `3` is expected for the sample. See [Before you ship](#before-you-ship) for the missing inputs.
 
 Replace `examples/app` with the absolute path to your app. Keep ShieldSafe outside the project you inspect.
 
@@ -67,5 +72,13 @@ Check the host's data sharing settings. Keep raw reports and private keys out of
 - [Hosted checks](GUIDE.md#read-only-hosted-project-checks) · Explicitly requested Supabase and Vercel management API reads
 - [GitHub Actions](GUIDE.md#github-actions-and-signed-history) · Automated tests and recurrence tracking
 - [Release verification](skills/shield-safe/references/release.md) · Signatures and SBOM
+
+## How did your first run go?
+
+Which setup did you use, and where did you get stuck? [Leave a public comment](https://github.com/young3325/ShieldSafe/issues/1) · [Report a vulnerability privately](https://github.com/young3325/ShieldSafe/security/advisories/new)
+
+Keep logs, screenshots and tokens out of public comments.
+
+---
 
 [Release notes](RELEASE.md) · [Contributing](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
