@@ -24,7 +24,7 @@ import review
 from findings import require
 from integrity import read_bytes
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 LOCAL = {"dockerfile":"Dockerfile","codex":".codex/config.toml","claude":".claude/settings.json",
          "mcp":".mcp.json","gemini":".gemini/settings.json"}
 INPUTS = ("aws","azure","gcs","compose","inspect","evidence","hosted","gitleaks","osv")

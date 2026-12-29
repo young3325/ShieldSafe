@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from integrity import verify_signed_json, read_bytes
 from findings import read_local, require
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 NAMESPACE = "shieldsafe-skill-v1"
 SCHEMA = "shieldsafe-skill-1"
 

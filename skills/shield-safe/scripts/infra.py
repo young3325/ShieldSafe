@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from integrity import read_bytes
 from findings import unique, invalid, require
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 P, F, R, U = "PASS", "FAIL", "REVIEW_REQUIRED", "NOT_VERIFIED"
 AWS = ("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets")
 LABELS = {

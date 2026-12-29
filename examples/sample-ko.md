@@ -1,4 +1,4 @@
-# ShieldSafe v1.0.0-rc.1
+# ShieldSafe v1.0.0
 
 P7 · R2 · production
 

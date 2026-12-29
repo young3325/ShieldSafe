@@ -11,7 +11,7 @@ import re
 import ssl
 import sys
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 HOSTS = {"auth": "api.supabase.com", "ssl": "api.supabase.com", "project": "api.vercel.com"}
 LIMIT = 2 * 1024 * 1024
 TYPES = ("all", "all_except_custom_domains", "preview", "prod_deployment_urls_and_all_previews")

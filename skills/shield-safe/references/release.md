@@ -1,22 +1,22 @@
 # Release trust · 배포 검증
 
-The initial local 1.0.0-rc.1 build is unsigned. Missing signatures must fail. Read this guide from trusted source. The distribution never installs or chooses a trusted publisher. Users control the policy.
+The initial local 1.0.0 build is unsigned. Missing signatures must fail. Read this guide from trusted source. The distribution never installs or chooses a trusted publisher. Users control the policy.
 초기 로컬 빌드는 미서명 상태입니다. 서명이 없으면 실패해야 합니다. 신뢰하는 경로로 확보한 검증 프로그램과 사용자가 관리하는 정책을 사용하세요.
 
 ## Verify · 사용자 검증
 
 1. Obtain the expected version, publisher public key and SHA-256 fingerprint independently. Check the current revocation notice through a previously trusted channel. Do not use a key or trust file just because it came with the release.
 2. Store the public key as publisher.pub in a protected local directory. Inspect it with `ssh-keygen -lf publisher.pub -E sha256`. Compare the entire SHA256: value. Create a UTF-8 trust.json there with the structure below. Replace the placeholder and retain previously revoked fingerprints.
-3. Place both ZIPs, ShieldSafe-v1.0.0-rc.1.cdx.json, ShieldSafe-v1.0.0-rc.1.json and ShieldSafe-v1.0.0-rc.1.json.sig in a stable private folder. Run the trusted v1 verifier before extracting anything.
+3. Place both ZIPs, ShieldSafe-v1.0.0.cdx.json, ShieldSafe-v1.0.0.json and ShieldSafe-v1.0.0.json.sig in a stable private folder. Run the trusted v1 verifier before extracting anything.
 
 독립적으로 확인한 버전과 공개키 지문, 최신 폐기 공지를 준비하세요. 공개키는 보호된 폴더에 보관하고 지문 전체를 대조합니다. 아래 예시의 active를 실제 지문으로 바꾸고 revoked에는 과거 폐기 지문을 유지합니다. 두 ZIP, SBOM, 명세와 서명 파일을 한 곳에 두고 압축 해제 전에 검증하세요.
 
 ```json
-{"version":"1.0.0-rc.1","active":"SHA256:REPLACE_WITH_VERIFIED_FINGERPRINT","revoked":[]}
+{"version":"1.0.0","active":"SHA256:REPLACE_WITH_VERIFIED_FINGERPRINT","revoked":[]}
 ```
 
 ```sh
-python -I -B skills/shield-safe/scripts/release.py verify dist/v1.0.0-rc.1 --public-key trusted/publisher.pub --trust trusted/trust.json
+python -I -B skills/shield-safe/scripts/release.py verify dist/v1.0.0 --public-key trusted/publisher.pub --trust trusted/trust.json
 ```
 
 Exit 0 verifies the signature, version, exact archive and SBOM hashes and sizes against your local policy. The manifest uses schema shieldsafe-release-2. Unrelated files are ignored. Stop on any error. This offline check cannot detect a stale policy, guarantee key ownership or prove software safety. Only use the verified files.
@@ -24,11 +24,11 @@ Exit 0 verifies the signature, version, exact archive and SBOM hashes and sizes 
 
 ## Publisher · 배포자
 
-Build once using `python -I -B tools/build.py dist/v1.0.0-rc.1` from trusted source. Independently reproduce the build before signing. Keep the encrypted Ed25519 private key offline, outside repositories and agents. Only the designated publisher should run the following command manually. Recheck with the command above. Publish exactly the five files together. Never distribute trust.json as automatic authority.
+Build once using `python -I -B tools/build.py dist/v1.0.0` from trusted source. Independently reproduce the build before signing. Keep the encrypted Ed25519 private key offline, outside repositories and agents. Only the designated publisher should run the following command manually. Recheck with the command above. Publish exactly the five files together. Never distribute trust.json as automatic authority.
 신뢰하는 소스로 빌드를 재현하고 검토한 담당자만 아래 명령을 실행하세요. 비밀키는 저장소와 에이전트에서 분리하세요. 서명 후 재검증하고 파일 다섯 개만 함께 게시하세요.
 
 ```sh
-ssh-keygen -Y sign -f /secure/publisher -n shieldsafe-release-v1 dist/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1.json
+ssh-keygen -Y sign -f /secure/publisher -n shieldsafe-release-v1 dist/v1.0.0/ShieldSafe-v1.0.0.json
 ```
 
 ## Rotation and compromise · 교체와 폐기

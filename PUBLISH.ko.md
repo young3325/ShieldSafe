@@ -1,17 +1,17 @@
 # ShieldSafe v1.0.0 정식 배포 절차
 
-현재 공개본은 서명 없는 RC입니다. [예행연습](RELEASE.md)만 먼저 진행하세요. 아래 명령은 향후 정식 버전 커밋 전용입니다. RC 파일의 이름만 바꿔서 사용하지 마세요.
+[예행연습](RELEASE.md) 후 승인한 정식 버전 커밋에서 진행하세요. RC 파일의 이름만 바꿔서 사용하지 마세요.
 
 ## 1. 최종 소스 확정
 
-별도 PR로 Skill, 스크립트, 예제 및 검증 안내의 버전을 1.0.0으로 맞춥니다. 기존 RC 기록은 유지하세요. 승인한 커밋을 새 폴더에 체크아웃하고 `git status --porcelain` 출력이 비어 있는지 확인합니다. `git rev-parse HEAD`와 검토 기록을 보관하세요. 키와 암호를 채팅이나 저장소에 전달하지 마세요.
+최종 PR에서 Skill, 스크립트, 예제 및 검증 안내의 버전이 모두 1.0.0인지 확인합니다. 기존 RC 기록은 유지하세요. 승인한 커밋을 새 폴더에 체크아웃하고 `git status --porcelain` 출력이 비어 있는지 확인합니다. `git rev-parse HEAD`와 검토 기록을 보관하세요. 키와 암호를 채팅이나 저장소에 전달하지 마세요.
 
 ## 2. 검토와 GitHub 설정
 
 - Actions에서 Offline tests와 Release platforms를 확인합니다. main 푸시에서 실제 검사 도구 호환성 작업과 Ubuntu·macOS·Windows 작업이 모두 성공해야 합니다. 각 로그의 생략 항목도 읽습니다. Linux에서 링크 시험이 생략되면 원인을 확인하세요. 각 환경이 출력하는 Manifest SHA256을 아래 로컬 결과와 대조합니다. Signed release ledger는 별도 이력 관리 기능으로 기본적으로 공개 저장소에서 꺼져 있습니다.
 - 저장소를 공개할 때 Settings → Advanced Security에서 Private vulnerability reporting을 활성화하고 Security → Advisories에서 신고 경로를 확인하세요. 관리자에게 알림이 오는지 확인합니다. [GitHub 공식 설명](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
 - Settings의 브랜치 규칙으로 main 직접 변경을 제한하고 검토자와 필수 검사 항목을 지정하세요. 외부 검토자에게 고정된 커밋과 CONTRIBUTING.md를 전달하고 새 표본으로 평가를 요청하세요. 검토 의견과 해결 여부를 기록합니다. 실제 고객 자료는 사용하지 마세요.
-- 심각한 미해결 문제, 검증 실패, 독립 검토 미완료 시 정식 공개를 보류하세요. 공개 시험이 필요하면 Pre-release로 표시하고 미검증 범위를 알리세요.
+- 심각한 미해결 문제나 검증 실패 시 정식 공개를 보류하세요. v1.0.0은 배포자 결정에 따라 외부 독립 검토 미완료를 공지하고 CI와 공식 서명 검증 후 공개합니다. 공개 시험이 필요하면 Pre-release로 표시하고 미검증 범위를 알리세요.
 
 ## 3. 최종 빌드
 

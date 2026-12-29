@@ -9,7 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 TOOLS = ("gitleaks", "osv")
 LIMIT = 16 * 1024 * 1024
 MAX_EVENTS = 25000

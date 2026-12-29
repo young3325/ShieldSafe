@@ -53,6 +53,8 @@ examples/scans/gitleaks.json
 examples/scans/osv.json
 examples/scans/r1.json
 examples/scans/r2.json
+keys/README.md
+keys/shieldsafe-v1.pub
 release-files.txt
 skills/shield-safe/SKILL.md
 skills/shield-safe/agents/openai.yaml

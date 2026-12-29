@@ -1,7 +1,13 @@
+# v1.0.0 · Validation scope / 검증 범위
+
+No independent external security review has been completed. The publisher requires successful CI on the release commit and verification of the signed artifacts before publishing. The preparation results below are historical. See [Actions](https://github.com/young3325/ShieldSafe/actions) for commit-specific results.
+
+외부 독립 보안 검토는 완료되지 않았습니다. 배포자는 해당 사실을 명시하고 최종 커밋의 CI와 공식 서명 검증 후 공개하기로 했습니다. 아래는 준비 단계의 검증 기록입니다. 커밋별 결과는 [Actions](https://github.com/young3325/ShieldSafe/actions)에서 확인하세요.
+
 # v1.0.0 preparation · 정식 출시 준비 검증
 
-Local Windows run with CPython 3.12.1 on the preparation branch. These are maintainer checks with synthetic data. Independent review, official signing and final cross-platform release checks are pending.
-Windows에서 가상 데이터로 검증했습니다. 외부 독립 검토, 공식 서명, 최종 커밋의 운영체제별 검증이 남아 있습니다.
+Local Windows run with CPython 3.12.1 on the preparation branch. These are maintainer checks with synthetic data.
+Windows에서 가상 데이터로 검증했습니다.
 
 | Check / 항목 | Result / 결과 |
 |---|---|

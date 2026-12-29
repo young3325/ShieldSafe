@@ -1,4 +1,4 @@
-# ShieldSafe v1.0.0-rc.1 · P7 · R3
+# ShieldSafe v1.0.0 · P7 · R3
 
 **FINDINGS** · gitleaks, osv
 

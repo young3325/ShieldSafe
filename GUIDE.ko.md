@@ -1,19 +1,19 @@
 # ShieldSafe
 
-[English](README.md) · [한국어](README.ko.md) · [Apache-2.0](LICENSE) · v1.0.0-rc.1
+[English](README.md) · [한국어](README.ko.md) · [Apache-2.0](LICENSE) · v1.0.0
 
 **배포 전 보안 점검 기록을 바탕으로 해결할 문제와 확인이 필요한 항목을 정리합니다.**
 
 ShieldSafe는 소규모 웹 개발팀을 위한 Agent Skill과 Python CLI입니다. 공통 웹 보안, Next.js, Supabase, Vercel 관련 33개 항목을 다룹니다. 배포 보류 여부, 수정 우선순위, 확인한 내용, 미확인 항목, 수정 후 재검증 결과를 한 보고서에서 확인할 수 있습니다.
 
-## v1.0.0-rc.1 배포 검증
+## v1.0.0 배포 검증
 
 **초기 로컬 빌드에는 공식 서명이 없습니다.** 배포자 확인, 운영체제별 시험과 외부 검토가 끝날 때까지 출시 후보로 취급하세요. [검증 안내](skills/shield-safe/references/release.md)에 공개키 지문 대조, 폐기 목록 관리, OpenSSH 검증 방법을 정리했습니다. v1 명세에는 배포 ZIP 두 개와 CycloneDX 1.6 SBOM이 포함됩니다. 검증 프로그램은 신뢰하는 별도 경로에서 확보하세요.
 
 검토한 소스에서 새 폴더로 빌드하세요. 다른 폴더에 다시 빌드하고 출력된 명세 SHA-256을 비교합니다. release-files.txt에 지정한 텍스트를 UTF-8과 LF로 정리하고 ZIP의 시각과 권한을 고정해 무압축으로 묶습니다. SBOM에는 배포 파일과 ZIP 두 개가 기록됩니다. Python, 운영체제의 OpenSSH, 에이전트와 외부 검사기는 사용 환경에서 별도로 제공합니다.
 
 ```powershell
-python -I -B tools/build.py dist/v1.0.0-rc.1
+python -I -B tools/build.py dist/v1.0.0
 python -I -B tests/evaluate.py tests/cloud.json
 python -I -B -m unittest discover -s tests -v
 ```
