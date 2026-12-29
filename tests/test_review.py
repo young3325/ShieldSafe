@@ -15,7 +15,7 @@ class ReviewTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.file = Path(temp.name) / "input.json"
+        self.file = Path(temp.name).resolve(strict=True) / "input.json"
         self.data = dict(project=7, release=2, environment="production", checks={})
         self.old = review.load(ROOT / "examples/prior.json")
 
