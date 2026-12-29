@@ -17,6 +17,7 @@ SECURITY.md
 VALIDATION.md
 assets/header.svg
 assets/shieldsafe.svg
+check.py
 examples/agents/claude.json
 examples/agents/codex.toml
 examples/agents/gemini.json

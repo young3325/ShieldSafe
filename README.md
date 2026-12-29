@@ -5,6 +5,26 @@
 
 ShieldSafe reads local settings and scan reports to show **what to fix and what still needs evidence**. The baseline runs offline with Python 3.11+ and its standard library.
 
+## Start here
+
+**Already installed the Skill?** Ask your agent in a trusted workspace.
+
+> Use ShieldSafe to check my app at /path/to/my-app offline. Show what blocks release, what to fix first and what you could not verify. Leave my files unchanged.
+
+**Prefer the terminal?** Open a reviewed checkout containing `check.py` with Python 3.11+. Run this to try the sample.
+
+```sh
+python -I -B check.py
+```
+
+Expect `INCOMPLETE` (exit 3) with 7 checks passed and 3 missing inputs. Add the path to your app for a real offline check.
+
+```sh
+python -I -B check.py "/home/me/my-app"
+```
+
+Keep ShieldSafe outside your app. No API keys needed. The older RC.1 ZIP lacks this shortcut. Use its [original command](#quick-start).
+
 ## Preparing v1.0.0
 
 **The published download remains an unsigned v1.0.0-rc.1 preview.** The one-line installer follows repository updates. Use the [RC files](https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1) for a fixed preview. Checksums alone cannot identify the publisher.
