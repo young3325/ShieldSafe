@@ -50,7 +50,7 @@ def get(endpoint, path, token):
     conn = http.client.HTTPSConnection(HOSTS[endpoint], timeout=12, context=ctx)
     try:
         conn.request("GET", path, headers={"Authorization": "Bearer " + token,
-                                           "Accept": "application/json", "User-Agent": "ShieldSafe/1.0.0-rc.1"})
+                                           "Accept": "application/json", "User-Agent": f"ShieldSafe/{VERSION}"})
         with conn.getresponse() as response:
             if response.status != 200:
                 return {}, {401: "AUTH_DENIED", 403: "AUTH_DENIED", 404: "NOT_FOUND",

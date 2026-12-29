@@ -5,6 +5,14 @@
 
 ShieldSafe reads local settings and scan reports to show **what to fix and what still needs evidence**. The baseline runs offline with Python 3.11+ and its standard library.
 
+## Preparing v1.0.0
+
+**The published download remains an unsigned v1.0.0-rc.1 preview.** The one-line installer follows repository updates. Use the [RC files](https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1) for a fixed preview. Checksums alone cannot identify the publisher.
+
+- **Try it offline.** Run the [sample](#quick-start) without credentials. Missing reports stay unverified. The baseline does not monitor live attacks.
+- **Review the build.** [Rebuild both archives](RELEASE.md) and compare [validation results](VALIDATION.md). Independent review and official signing are pending.
+- **Share feedback.** [Tell us](https://github.com/young3325/ShieldSafe/issues/1) your OS, Python version, expected and actual results using a fictional app. [Report sensitive issues privately](SECURITY.md).
+
 ## Install the Agent Skill
 
 Run this in a **trusted tools workspace** outside the app you will inspect. Installation needs Git, Node.js 22.20+ with npm/npx and internet access. Python 3.11+ runs the checks.

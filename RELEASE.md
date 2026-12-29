@@ -1,3 +1,33 @@
+# v1.0.0 release rehearsal · 정식 출시 예행연습
+
+Use a clean reviewed checkout, Python 3.11+, OpenSSH and a new output folder. Stop at any error.
+검토한 깨끗한 소스에서 새 출력 폴더를 사용하세요. 하나라도 실패하면 중단하세요.
+
+```sh
+python -I -B -m unittest discover -s tests -v
+python -I -B tests/check_build.py
+python -I -B tools/build.py dist/rehearsal
+python -I -B tools/preflight.py rehearse dist/rehearsal
+```
+
+Rehearsal compares four unsigned files byte for byte with a fresh build. Tests use temporary keys. Neither step authenticates the publisher.
+예행연습은 서명 전 파일 네 개를 재빌드 결과와 바이트 단위로 비교합니다. 테스트용 임시 키는 공식 배포자를 증명하지 않습니다.
+
+## Before tagging · 태그 생성 전
+
+1. Record external review, risks and fixes. Obtain approval on the exact release commit. / 외부 검토 결과와 미해결 위험, 조치 내역을 기록하고 최종 커밋을 승인받습니다.
+2. Update the Skill, CLI, guides and samples to 1.0.0 in a separate change. Keep historical RC links. Repeat checks and compare manifest hashes across Windows, Linux and macOS. / 별도 버전 변경 후 세 운영체제에서 명세 해시가 같은지 확인합니다.
+3. Follow the [publisher procedure](skills/shield-safe/references/release.md) with the new version and an independently verified fingerprint. Sign offline. Run the following from the approved v1.0.0 source. RC builds must fail. / [배포자 절차](PUBLISH.ko.md)에 따라 오프라인으로 서명하고 아래 명령을 실행합니다. RC에서는 실패해야 합니다.
+
+```sh
+python -I -B tools/preflight.py stable dist/v1.0.0 --public-key trusted/publisher.pub --trust trusted/trust.json
+```
+
+This local check requires exactly two ZIPs, the SBOM, the manifest and its signature. Check approvals, key ownership and the Git commit separately. Verify all five assets again after downloading them.
+ZIP 두 개, SBOM, 명세, 서명 파일만 허용합니다. 검토 승인, 키 소유자와 커밋은 별도로 확인하세요. 게시 후 다섯 파일을 다시 내려받아 검증하세요.
+
+---
+
 # ShieldSafe v1.0.0-rc.1
 
 **AI로 만든 프로젝트, 배포 전 최소 보안 점검**

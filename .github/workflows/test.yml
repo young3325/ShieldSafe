@@ -15,10 +15,13 @@ jobs:
           set -euo pipefail
           work=$(mktemp -d)
           chmod 755 "$work"
-          cp -R skills examples tests "$work/"
+          git ls-files | LC_ALL=C sort | diff -u release-files.txt -
+          git archive HEAD | tar -x -C "$work"
           cd "$work"
           sudo /usr/bin/unshare --net -- /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
             /usr/bin/env -i PATH=/usr/bin:/bin HOME=/tmp /usr/bin/python3 -I -B -m unittest discover -s tests -v
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+            /usr/bin/env -i PATH=/usr/bin:/bin HOME=/tmp /usr/bin/python3 -I -B tests/check_build.py
   compatibility:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
