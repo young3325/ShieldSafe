@@ -1,0 +1,56 @@
+name: Signed release ledger
+on:
+  push:
+    branches: [main]
+    paths: ['.shieldsafe/ledger.json', '.shieldsafe/ledger.json.sig']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && (github.event.repository.private || vars.SHIELDSAFE_PUBLIC_DEMO == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify signatures and check for recurrence
+        shell: bash
+        env:
+          PUBLIC_KEY: ${{ vars.SHIELDSAFE_PUBLIC_KEY }}
+          PROJECT: ${{ vars.SHIELDSAFE_PROJECT }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$PROJECT" =~ ^[1-9][0-9]{0,7}$ && -n "$PUBLIC_KEY" ]]
+          work=$(mktemp -d)
+          chmod 755 "$work"
+          cp skills/shield-safe/scripts/{integrity,findings}.py "$work/"
+          printf '%s\n' "$PUBLIC_KEY" > "$work/signer.pub"
+          git show HEAD:.shieldsafe/ledger.json > "$work/current"
+          git show HEAD:.shieldsafe/ledger.json.sig > "$work/current.sig"
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$BEFORE" =~ ^[a-f0-9]{40}$ ]]
+            git merge-base --is-ancestor "$BEFORE" HEAD
+            if git cat-file -e "$BEFORE:.shieldsafe/ledger.json" 2>/dev/null; then
+              git show "$BEFORE:.shieldsafe/ledger.json" > "$work/previous"
+              git show "$BEFORE:.shieldsafe/ledger.json.sig" > "$work/previous.sig"
+              args=(--previous previous)
+            else
+              args=(--initial)
+            fi
+          else
+            echo 'Manual verification only. No previous push comparison.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cd "$work"
+          chmod 644 ./*
+          ulimit -c 0
+          result=0
+          sudo /usr/bin/unshare --net -- /usr/bin/setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+            /usr/bin/env -i PATH=/usr/bin:/bin HOME=/tmp /usr/bin/python3 -I -B integrity.py current \
+            --public-key signer.pub --project "$PROJECT" "${args[@]}" | tee "$RUNNER_TEMP/summary.txt" || result=$?
+          cat "$RUNNER_TEMP/summary.txt" >> "$GITHUB_STEP_SUMMARY"
+          exit "$result"
