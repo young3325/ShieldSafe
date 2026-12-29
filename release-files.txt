@@ -76,6 +76,7 @@ skills/shield-safe/scripts/provenance.py
 skills/shield-safe/scripts/release.py
 skills/shield-safe/scripts/review.py
 tests/benchmark.py
+tests/check_build.py
 tests/cloud.json
 tests/compat.py
 tests/evaluate.py
@@ -91,3 +92,4 @@ tests/test_profiles.py
 tests/test_release.py
 tests/test_review.py
 tools/build.py
+tools/preflight.py

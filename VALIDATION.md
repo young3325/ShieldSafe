@@ -1,3 +1,23 @@
+# v1.0.0 preparation · 정식 출시 준비 검증
+
+Local Windows run with CPython 3.12.1 on the preparation branch. These are maintainer checks with synthetic data. Independent review, official signing and final cross-platform release checks are pending.
+Windows에서 가상 데이터로 검증했습니다. 외부 독립 검토, 공식 서명, 최종 커밋의 운영체제별 검증이 남아 있습니다.
+
+| Check / 항목 | Result / 결과 |
+|---|---|
+| Unit tests / 단위 테스트 | 63 passed, 2 skipped (hard link and symlink permissions), 0 failures |
+| Cloud fixtures / 클라우드 예제 | 12/12 expected outcomes |
+| Gitleaks 8.30.1 | No findings in six base commits and working files. Detection coverage is limited. |
+| Gitleaks + OSV-Scanner 2.8.1 | Real binaries, synthetic local database. Two findings then zero. No live advisory scan. |
+| Bandit 1.9.4 (skills and tools) | 0 high, 0 medium, 7 low. Five B404 imports, one B603 OpenSSH process and one B105 parser comma comparison. |
+| actionlint | No diagnostics |
+| Release rehearsal / 배포 예행연습 | Two archive tests. Extra files, altered artifacts and a signed RC in stable mode were rejected. A disposable copy with the Skill version set to 1.0.0 passed with a temporary key. |
+
+[Reproduce the release checks](RELEASE.md). A temporary key tests the procedure only. No production credentials or hosted customer environments were used.
+[검증 절차](RELEASE.md)를 참고하세요. 임시 키로 절차만 확인했고 운영 계정과 고객 환경은 검사하지 않았습니다.
+
+---
+
 # v1.0.0-rc.1 local candidate · 로컬 출시 후보
 
 | Check / 항목 | Observed / 결과 |
