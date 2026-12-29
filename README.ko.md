@@ -5,6 +5,41 @@
 
 ShieldSafe는 로컬 설정과 검사 보고서를 읽고 **무엇을 고칠지, 무엇이 아직 미확인인지** 정리합니다. 기본 점검은 오프라인으로 실행되며 Python 3.11 이상만 있으면 됩니다.
 
+## AI 에이전트에 한 줄로 설치하기
+
+검사할 앱과 분리된 **신뢰하는 도구용 작업 폴더**에서 실행하세요. 설치에는 Git, npm/npx가 포함된 Node.js 22.20 이상과 인터넷 연결이 필요합니다. 점검에는 Python 3.11 이상을 사용합니다.
+
+```sh
+npx skills add young3325/ShieldSafe
+```
+
+1. 저장소와 `shield-safe` 이름을 확인하세요. 현재 폴더에 설치하려면 **Project**를 선택하고 **Universal**을 유지하세요. Claude Code를 사용하면 **Claude Code**도 선택하세요.
+2. Windows에서 검증한 방식은 **Copy to all agents**입니다. 경로를 확인한 뒤 설치하고, 별도 `find-skills` 추가 설치 제안에는 **No**를 선택하세요.
+3. 같은 작업 폴더에서 에이전트 세션을 새로 여세요. Gemini CLI는 신뢰하지 않는 폴더의 프로젝트 Skill을 숨길 수 있습니다. 출처가 불분명한 폴더에 신뢰 권한을 부여하지 마세요.
+
+| 에이전트 | 복사 방식으로 설치한 프로젝트 파일 | 확인 방법 |
+|---|---|---|
+| Codex | `.agents/skills/shield-safe/SKILL.md` | Skill 목록에서 `$shield-safe` 확인 |
+| Claude Code | `.claude/skills/shield-safe/SKILL.md` | `/shield-safe` 확인 |
+| Gemini CLI | `.agents/skills/shield-safe/SKILL.md` | 터미널에서 `gemini skills list` 실행 후 `shield-safe [Enabled]` 확인 |
+
+요청 예시 — “ShieldSafe로 C:/projects/my-app을 --baseline 모드로 점검해 줘. 외부 접속 없이 미확인 항목을 알려줘.” 경로는 실제 앱의 절대 경로로 바꾸세요. Skill만 설치하면 예제 앱은 포함되지 않습니다. 아래 예제를 따라 하려면 소스 ZIP을 사용하세요.
+
+<details>
+<summary>세 에이전트에 확인 없이 설치하기 · 보안 주의사항</summary>
+
+아래 명령은 확인을 생략해 기존 동명 Skill을 덮어쓸 수 있습니다. 검토한 빈 프로젝트에서만 사용하세요. 공유 폴더를 지원하는 다른 에이전트에서도 Skill을 인식할 수 있습니다.
+
+```sh
+npx --yes skills@1.13.0 add young3325/ShieldSafe --skill shield-safe --agent codex claude-code gemini-cli --copy --yes
+```
+
+짧은 명령은 외부 도구인 [Skills CLI](https://github.com/vercel-labs/skills)를 실행해 현재 저장소에서 설치합니다. 긴 명령도 설치 도구 버전만 고정합니다. 사용 전 `skills-lock.json`의 출처와 커밋을 확인하세요. 설치 도구는 사용 통계와 보안 검사 요청을 전송할 수 있습니다. Skill은 호스트의 권한으로 실행되므로 접근을 허용하기 전에 코드를 검토하세요. 특정 시험판을 사용하려면 아래 RC.1 ZIP을 선택하세요.
+
+Windows에서 Codex CLI 0.180.0-alpha.5.1, Claude Code 2.1.358, Gemini CLI 0.74.1의 Skill 인식과 설치된 Python 점검기의 동작을 확인했습니다. 모델 답변 품질은 평가하지 않았습니다.
+
+</details>
+
 | 시작 방법 | 다운로드 | 첫 단계 |
 |---|---|---|
 | 터미널에서 예제 실행 | [소스 ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-source.zip) | 압축을 풀고 [빠른 시작](#빠른-시작)으로 이동 |

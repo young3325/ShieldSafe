@@ -1,4 +1,5 @@
 *.py text eol=lf
 *.sh text eol=lf
+skills/shield-safe/** text eol=lf
 .shieldsafe/ledger.json -text
 .shieldsafe/ledger.json.sig -text

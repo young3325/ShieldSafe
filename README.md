@@ -5,6 +5,41 @@
 
 ShieldSafe reads local settings and scan reports to show **what to fix and what still needs evidence**. The baseline runs offline with Python 3.11+ and its standard library.
 
+## Install the Agent Skill
+
+Run this in a **trusted tools workspace** outside the app you will inspect. Installation needs Git, Node.js 22.20+ with npm/npx and internet access. Python 3.11+ runs the checks.
+
+```sh
+npx skills add young3325/ShieldSafe
+```
+
+1. Check the source and the skill name `shield-safe`. Choose **Project** for this workspace, keep **Universal** and select **Claude Code** if needed.
+2. Choose **Copy to all agents** for the tested Windows setup. Review the destinations and confirm. Decline the optional `find-skills` offer.
+3. Open a fresh session in the tools workspace. In Gemini CLI, run `gemini skills list` from that directory. Project skills can be hidden in untrusted folders. Keep unfamiliar projects untrusted.
+
+| Client | Project file with Copy | Check discovery |
+|---|---|---|
+| Codex | `.agents/skills/shield-safe/SKILL.md` | Look for `$shield-safe` in the skill picker |
+| Claude Code | `.claude/skills/shield-safe/SKILL.md` | Look for `/shield-safe` |
+| Gemini CLI | `.agents/skills/shield-safe/SKILL.md` | Look for `shield-safe [Enabled]` |
+
+Try asking “Use ShieldSafe with --baseline on /absolute/path/to/my-app. Keep it offline and list missing evidence.” The Skill install excludes the sample project. For the example below, use the source ZIP.
+
+<details>
+<summary>Install for all three clients without prompts · security notes</summary>
+
+Use only in a clean, reviewed project. This skips confirmations and may replace a same-name skill. Shared agent folders can expose skills to other compatible clients.
+
+```sh
+npx --yes skills@1.13.0 add young3325/ShieldSafe --skill shield-safe --agent codex claude-code gemini-cli --copy --yes
+```
+
+The short command runs the third-party [Skills CLI](https://github.com/vercel-labs/skills) and fetches the current repository. The longer command pins the installer only. Check the recorded source and commit in `skills-lock.json` before use. The installer can send telemetry and security audit requests. Installed skills run with the host's permissions. Review the code before granting access. For a fixed preview use the RC.1 ZIP below.
+
+Windows discovery tested with Codex CLI 0.180.0-alpha.5.1, Claude Code 2.1.358 and Gemini CLI 0.74.1. The installed Python runner was tested separately. Model responses were not evaluated.
+
+</details>
+
 | Choose a starting point | Download | First step |
 |---|---|---|
 | Try the sample in a terminal | [Source ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-source.zip) | Extract and follow [Quick start](#quick-start) |
