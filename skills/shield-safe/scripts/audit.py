@@ -348,7 +348,7 @@ def render(doc,lang,fmt):
     return "".join(out)+f"<footer>{caption}</footer></main></body></html>"
 
 
-def main():
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument("root",type=Path)
     parser.add_argument("--project",type=int)
@@ -359,7 +359,7 @@ def main():
     parser.add_argument("--source")
     parser.add_argument("--lang",choices=["ko","en"],default="en")
     parser.add_argument("--format",choices=["md","json","html"],default="md")
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     try:
         doc=run(args)
         output=render(doc,args.lang,args.format)

@@ -12,6 +12,30 @@ import preflight
 import release
 
 
+class QuickStartTests(unittest.TestCase):
+    def test_baseline(self):
+        cli = preflight.ROOT / "check.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            app = root / "my app"
+            app.mkdir()
+            for language in ("ko", "en"):
+                def check(*args):
+                    return subprocess.run([sys.executable, "-I", "-B", str(cli), "--lang", language, *args],
+                                          cwd=root, capture_output=True, timeout=30, encoding="utf8")
+                sample = check()
+                self.assertEqual(sample.returncode, 3)
+                self.assertIn("PASS 7", sample.stdout)
+                self.assertIn("NOT_VERIFIED 3", sample.stdout)
+                self.assertIn("예제만" if language == "ko" else "Sample only", sample.stdout)
+                actual = check(str(app))
+                self.assertEqual(actual.returncode, 3)
+                self.assertNotIn("PASS 7", actual.stdout)
+                self.assertEqual(list(app.iterdir()), [])
+                self.assertEqual(check(str(root / "missing")).returncode, 2)
+                self.assertEqual(check("").returncode, 2)
+
+
 class BuildTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
