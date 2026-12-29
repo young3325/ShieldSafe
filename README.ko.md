@@ -1,7 +1,7 @@
 <h1 align="center"><img src="assets/header.svg" width="100%" alt="ShieldSafe"></h1>
 
 <p align="center"><strong>AI로 만든 프로젝트, 배포 전 최소 보안 점검</strong></p>
-<p align="center"><a href="README.md">English</a> · <b>한국어</b> · <a href="https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1">v1.0.0-rc.1</a> · <a href="GUIDE.ko.md">사용 설명서</a> · <a href="VALIDATION.md">검증 기록</a> · <a href="https://github.com/young3325/ShieldSafe/issues/1">사용 후기</a></p>
+<p align="center"><a href="README.md">English</a> · <b>한국어</b> · <a href="https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0">v1.0.0</a> · <a href="GUIDE.ko.md">사용 설명서</a> · <a href="VALIDATION.md">검증 기록</a> · <a href="https://github.com/young3325/ShieldSafe/issues/1">사용 후기</a></p>
 
 ShieldSafe는 로컬 설정과 검사 보고서를 읽고 **무엇을 고칠지, 무엇이 아직 미확인인지** 정리합니다. 기본 점검은 오프라인으로 실행되며 Python 3.11 이상만 있으면 됩니다.
 
@@ -25,13 +25,11 @@ python -I -B check.py "C:/projects/my-app" --lang ko
 
 ShieldSafe는 내 앱 폴더 밖에 두세요. API 키 없이 실행할 수 있습니다. 기존 RC.1 ZIP에는 단축 명령이 없으므로 [기존 명령](#빠른-시작)을 사용하세요.
 
-## v1.0.0 정식 출시 준비
+## v1.0.0 배포 파일 검증
 
-**현재 다운로드는 공식 서명이 없는 v1.0.0-rc.1 시험판입니다.** 한 줄 설치 명령은 저장소 변경 사항을 따라갑니다. 같은 버전을 다시 시험하려면 [RC 파일](https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1)을 이용하세요. 체크섬만으로는 배포자를 확인할 수 없습니다.
+[GitHub Releases](https://github.com/young3325/ShieldSafe/releases)에서 ZIP 두 개, CycloneDX 목록, 명세와 서명 파일을 받으세요. [배포자 공개키](keys/README.md)의 지문을 독립적인 경로로 대조한 뒤 압축 해제 전에 [검증 절차](skills/shield-safe/references/release.md)를 따르세요. 한 줄 설치 명령은 저장소 변경 사항을 따라가며 ZIP 서명은 검증하지 않습니다.
 
-- **처음 사용한다면** 인증정보 없이 아래 예제를 실행하세요. 보고서가 없으면 미확인으로 남습니다. 기본 점검은 실시간 공격을 감시하지 않습니다.
-- **출시 검토에 참여한다면** [배포 파일을 다시 빌드](RELEASE.md)하고 [검증 기록](VALIDATION.md)과 대조하세요. 독립 검토와 공식 서명은 아직 남아 있습니다.
-- **사용 후기를 남기려면** 가상 사례로 운영체제, Python 버전, 예상 결과와 실제 결과를 [알려주세요](https://github.com/young3325/ShieldSafe/issues/1). 민감한 문제는 [비공개로 신고](SECURITY.md)하세요.
+**외부 독립 보안 검토는 완료되지 않았습니다.** [검증 범위](VALIDATION.md)를 확인하세요. 보고서가 없으면 미확인으로 남습니다. 기본 점검은 실시간 공격을 감시하지 않습니다.
 
 ## AI 에이전트에 한 줄로 설치하기
 
@@ -62,7 +60,7 @@ npx skills add young3325/ShieldSafe
 npx --yes skills@1.13.0 add young3325/ShieldSafe --skill shield-safe --agent codex claude-code gemini-cli --copy --yes
 ```
 
-짧은 명령은 외부 도구인 [Skills CLI](https://github.com/vercel-labs/skills)를 실행해 현재 저장소에서 설치합니다. 긴 명령도 설치 도구 버전만 고정합니다. 사용 전 `skills-lock.json`의 출처와 커밋을 확인하세요. 설치 도구는 사용 통계와 보안 검사 요청을 전송할 수 있습니다. Skill은 호스트의 권한으로 실행되므로 접근을 허용하기 전에 코드를 검토하세요. 특정 시험판을 사용하려면 아래 RC.1 ZIP을 선택하세요.
+짧은 명령은 외부 도구인 [Skills CLI](https://github.com/vercel-labs/skills)를 실행해 현재 저장소에서 설치합니다. 긴 명령도 설치 도구 버전만 고정합니다. 사용 전 `skills-lock.json`의 출처와 커밋을 확인하세요. 설치 도구는 사용 통계와 보안 검사 요청을 전송할 수 있습니다. Skill은 호스트의 권한으로 실행되므로 접근을 허용하기 전에 코드를 검토하세요. 고정 버전은 아래 ZIP을 검증한 뒤 사용하세요.
 
 Windows에서 Codex CLI 0.180.0-alpha.5.1, Claude Code 2.1.358, Gemini CLI 0.74.1의 Skill 인식과 설치된 Python 점검기의 동작을 확인했습니다. 모델 답변 품질은 평가하지 않았습니다.
 
@@ -70,11 +68,11 @@ Windows에서 Codex CLI 0.180.0-alpha.5.1, Claude Code 2.1.358, Gemini CLI 0.74.
 
 | 시작 방법 | 다운로드 | 첫 단계 |
 |---|---|---|
-| 터미널에서 예제 실행 | [소스 ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-source.zip) | 압축을 풀고 [빠른 시작](#빠른-시작)으로 이동 |
-| Codex · Claude Code · Gemini CLI | [Skill ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-skill.zip) | [에이전트별 설치 방법](GUIDE.ko.md#에이전트별-설치) 확인 |
+| 터미널에서 예제 실행 | [소스 ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0/ShieldSafe-v1.0.0-source.zip) | 압축을 풀고 [빠른 시작](#빠른-시작)으로 이동 |
+| Codex · Claude Code · Gemini CLI | [Skill ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0/ShieldSafe-v1.0.0-skill.zip) | [에이전트별 설치 방법](GUIDE.ko.md#에이전트별-설치) 확인 |
 
 > [!IMPORTANT]
-> **공식 서명이 없는 시험판입니다.** 먼저 코드를 검토하고 예제 앱에서 실행하세요. API 키나 실제 서비스 데이터는 필요 없습니다.
+> **사용 전에 다운로드 파일을 검증하세요.** 먼저 코드를 검토하고 예제 앱에서 실행하세요. API 키나 실제 서비스 데이터는 필요 없습니다.
 
 ## 빠른 시작
 
@@ -144,4 +142,4 @@ python -I -B skills/shield-safe/scripts/audit.py "C:/projects/my-app" --baseline
 
 ---
 
-[시험판 안내](RELEASE.md) · [기여하기](CONTRIBUTING.md) · [공개 절차](PUBLISH.ko.md) · [Apache-2.0](LICENSE)
+[배포 안내](RELEASE.md) · [기여하기](CONTRIBUTING.md) · [공개 절차](PUBLISH.ko.md) · [Apache-2.0](LICENSE)

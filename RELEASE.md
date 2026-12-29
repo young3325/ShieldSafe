@@ -15,7 +15,7 @@ Rehearsal compares four unsigned files byte for byte with a fresh build. Tests u
 
 ## Before tagging · 태그 생성 전
 
-1. Record external review, risks and fixes. Obtain approval on the exact release commit. / 외부 검토 결과와 미해결 위험, 조치 내역을 기록하고 최종 커밋을 승인받습니다.
+1. Disclose that independent review is incomplete. Record risks and fixes. Obtain approval on the exact release commit. / 외부 독립 검토 미완료 사실과 미해결 위험, 조치 내역을 기록하고 최종 커밋을 승인받습니다.
 2. Confirm that the Skill, CLI, guides and samples all use 1.0.0. Keep historical RC links. Repeat checks and compare manifest hashes across Windows, Linux and macOS. / 별도 버전 변경 후 세 운영체제에서 명세 해시가 같은지 확인합니다.
 3. Follow the [publisher procedure](skills/shield-safe/references/release.md) with the new version and an independently verified fingerprint. Sign offline. Run the following from the approved v1.0.0 source. RC builds and unsigned builds must fail. / [배포자 절차](PUBLISH.ko.md)에 따라 오프라인으로 서명하고 아래 명령을 실행합니다. RC와 미서명 빌드에서는 실패해야 합니다.
 

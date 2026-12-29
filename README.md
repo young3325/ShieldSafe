@@ -1,7 +1,7 @@
 <h1 align="center"><img src="assets/header.svg" width="100%" alt="ShieldSafe"></h1>
 
 <p align="center"><strong>Minimum security checks before you ship an AI-built app</strong></p>
-<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a> · <a href="https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1">v1.0.0-rc.1</a> · <a href="GUIDE.md">User guide</a> · <a href="VALIDATION.md">Validation</a> · <a href="https://github.com/young3325/ShieldSafe/issues/1">Feedback</a></p>
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a> · <a href="https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0">v1.0.0</a> · <a href="GUIDE.md">User guide</a> · <a href="VALIDATION.md">Validation</a> · <a href="https://github.com/young3325/ShieldSafe/issues/1">Feedback</a></p>
 
 ShieldSafe reads local settings and scan reports to show **what to fix and what still needs evidence**. The baseline runs offline with Python 3.11+ and its standard library.
 
@@ -25,13 +25,11 @@ python -I -B check.py "/home/me/my-app"
 
 Keep ShieldSafe outside your app. No API keys needed. The older RC.1 ZIP lacks this shortcut. Use its [original command](#quick-start).
 
-## Preparing v1.0.0
+## Verify v1.0.0
 
-**The published download remains an unsigned v1.0.0-rc.1 preview.** The one-line installer follows repository updates. Use the [RC files](https://github.com/young3325/ShieldSafe/releases/tag/v1.0.0-rc.1) for a fixed preview. Checksums alone cannot identify the publisher.
+Download the two ZIPs, CycloneDX inventory, manifest and detached signature from [GitHub Releases](https://github.com/young3325/ShieldSafe/releases). Check the [publisher key](keys/README.md) against a separately confirmed fingerprint and [verify the files](skills/shield-safe/references/release.md) before extraction. The one-line installer tracks repository updates and does not verify the ZIP signature.
 
-- **Try it offline.** Run the [sample](#quick-start) without credentials. Missing reports stay unverified. The baseline does not monitor live attacks.
-- **Review the build.** [Rebuild both archives](RELEASE.md) and compare [validation results](VALIDATION.md). Independent review and official signing are pending.
-- **Share feedback.** [Tell us](https://github.com/young3325/ShieldSafe/issues/1) your OS, Python version, expected and actual results using a fictional app. [Report sensitive issues privately](SECURITY.md).
+**No independent external security review has been completed.** See the [test scope](VALIDATION.md). Missing reports remain unverified. The baseline does not monitor live attacks.
 
 ## Install the Agent Skill
 
@@ -62,7 +60,7 @@ Use only in a clean, reviewed project. This skips confirmations and may replace 
 npx --yes skills@1.13.0 add young3325/ShieldSafe --skill shield-safe --agent codex claude-code gemini-cli --copy --yes
 ```
 
-The short command runs the third-party [Skills CLI](https://github.com/vercel-labs/skills) and fetches the current repository. The longer command pins the installer only. Check the recorded source and commit in `skills-lock.json` before use. The installer can send telemetry and security audit requests. Installed skills run with the host's permissions. Review the code before granting access. For a fixed preview use the RC.1 ZIP below.
+The short command runs the third-party [Skills CLI](https://github.com/vercel-labs/skills) and fetches the current repository. The longer command pins the installer only. Check the recorded source and commit in `skills-lock.json` before use. The installer can send telemetry and security audit requests. Installed skills run with the host's permissions. Review the code before granting access. For a fixed version use the verified ZIP below.
 
 Windows discovery tested with Codex CLI 0.180.0-alpha.5.1, Claude Code 2.1.358 and Gemini CLI 0.74.1. The installed Python runner was tested separately. Model responses were not evaluated.
 
@@ -70,11 +68,11 @@ Windows discovery tested with Codex CLI 0.180.0-alpha.5.1, Claude Code 2.1.358 a
 
 | Choose a starting point | Download | First step |
 |---|---|---|
-| Try the sample in a terminal | [Source ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-source.zip) | Extract and follow [Quick start](#quick-start) |
-| Codex · Claude Code · Gemini CLI | [Skill ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0-rc.1/ShieldSafe-v1.0.0-rc.1-skill.zip) | Follow the [agent setup guide](GUIDE.md#install-across-agents) |
+| Try the sample in a terminal | [Source ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0/ShieldSafe-v1.0.0-source.zip) | Extract and follow [Quick start](#quick-start) |
+| Codex · Claude Code · Gemini CLI | [Skill ZIP](https://github.com/young3325/ShieldSafe/releases/download/v1.0.0/ShieldSafe-v1.0.0-skill.zip) | Follow the [agent setup guide](GUIDE.md#install-across-agents) |
 
 > [!IMPORTANT]
-> **Unsigned release candidate.** Review the code and try the sample app first. No API keys or production data are required.
+> **Verify downloads before use.** Review the code and try the sample app first. No API keys or production data are required.
 
 ## Quick start
 
