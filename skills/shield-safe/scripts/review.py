@@ -11,7 +11,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from integrity import read_bytes
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 CATALOG = Path(__file__).resolve().parents[1] / "references" / "controls.tsv"
 with CATALOG.open(encoding="utf-8") as stream:
     RULES = {r["id"]: r for r in csv.DictReader(stream, delimiter="\t")}

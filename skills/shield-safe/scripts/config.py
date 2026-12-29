@@ -11,7 +11,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from findings import read_local
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 FILES = {
     "next": ("next.config.js", "next.config.mjs", "next.config.ts", "next.config.mts"),
     "supabase": ("supabase/config.toml", "supabase/config.jsonc"),

@@ -1,4 +1,4 @@
-# ShieldSafe v1.0.0-rc.1 · 로컬 설정 검토
+# ShieldSafe v1.0.0 · 로컬 설정 검토
 
 **LOCAL_MATCH** · 운영 환경과 배포 가능 여부는 확인하지 않았습니다.
 

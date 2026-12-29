@@ -1,4 +1,4 @@
-# ShieldSafe v1.0.0-rc.1 · Local configuration review
+# ShieldSafe v1.0.0 · Local configuration review
 
 **LOCAL_MATCH** · Production settings and release readiness remain unverified.
 

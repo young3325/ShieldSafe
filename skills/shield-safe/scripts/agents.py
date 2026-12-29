@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from integrity import read_bytes
 from findings import unique, invalid, require
 
-VERSION = "1.0.0-rc.1"
+VERSION = "1.0.0"
 LABELS = {
     "baseline": ("Compare complete declarations against approved settings", "승인한 전체 설정과 비교"),
     "sandbox": ("Restrict writes and host access", "쓰기와 호스트 접근 제한"),

@@ -1,6 +1,6 @@
 {
   "schema": "shieldsafe-ledger-1",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "project": 7,
   "release": 1,
   "status": "FINDINGS",

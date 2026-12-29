@@ -1,19 +1,19 @@
 # ShieldSafe
 
-[English](README.md) · [한국어](README.ko.md) · [Apache-2.0](LICENSE) · v1.0.0-rc.1
+[English](README.md) · [한국어](README.ko.md) · [Apache-2.0](LICENSE) · v1.0.0
 
 **Turn release evidence into a prioritized security review.**
 
 ShieldSafe is an Agent Skill and Python CLI for small web teams. Its 33 controls cover common web security, Next.js, Supabase and Vercel. The report answers five questions. Should the release wait? What should I fix first? What passed? What remains unknown? Which fixes passed retesting?
 
-## v1.0.0-rc.1 distribution
+## v1.0.0 distribution
 
 **The initial local build is unsigned.** Treat it as a candidate until the publisher, platform runs and external review are confirmed. The [verification guide](skills/shield-safe/references/release.md) covers separate fingerprint confirmation, offline revocation policy and OpenSSH verification. The v1 manifest binds both ZIPs and the CycloneDX 1.6 file inventory. Never use a verifier from an untrusted archive.
 
 Build from a reviewed checkout into a new directory. Repeat with a different directory and compare the printed manifest SHA-256 across machines. Builds use release-files.txt, UTF-8 with normalized line endings, fixed ZIP metadata and no compression. The inventory covers shipped files and both archives. Python, system OpenSSH, agent hosts and external scanners are supplied separately.
 
 ```sh
-python -I -B tools/build.py dist/v1.0.0-rc.1
+python -I -B tools/build.py dist/v1.0.0
 python -I -B tests/evaluate.py tests/cloud.json
 python -I -B -m unittest discover -s tests -v
 ```
